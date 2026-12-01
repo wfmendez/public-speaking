@@ -2,6 +2,7 @@ import '@fontsource/inter-tight/600.css'
 import '@fontsource/inter-tight/800.css'
 import './mentor.css'
 import type { SlideDef } from '../../deck'
+import { SlideSymbol } from './symbols'
 
 // "Choose the Right Mentor", from Choose_the_Right_Mentor_FINAL.pptx, in the Editorial navy style:
 // the original navy and gold, bold clean type, six words or fewer per slide.
@@ -44,6 +45,8 @@ export const CARDS: Card[] = [
   { kind: 'gold', text: ['The right mentor'] },
   { kind: 'gold', text: ['doesn’t choose', 'your path —'] },
   { kind: 'gold', text: ['they help you', 'find it.'] },
+
+  { kind: 'title', text: ['Thank You'] },
 ]
 
 function Words({ card }: { card: Card }) {
@@ -60,7 +63,10 @@ function Words({ card }: { card: Card }) {
   )
 }
 
-export const slides: SlideDef[] = CARDS.map((card) => ({ steps: 0, Slide: () => <Words card={card} /> }))
+export const slides: SlideDef[] = CARDS.map((card, i) => ({
+  steps: 0,
+  Slide: () => <><SlideSymbol index={i} x={120} y={card.photo ? 120 : 100} size={card.photo ? 170 : 210} /><Words card={card} /></>,
+}))
 
 /** Photo areas: tall photos fill the right side; the wide group photo is shown whole. */
 export const PHOTOS: Record<number, { x: number; w: number; fit: string }> = {

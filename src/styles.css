@@ -15,18 +15,24 @@ html, body, #root {
   min-height: 100%;
   background: var(--paper);
 }
+html, body { overscroll-behavior: none; }
 
 .stage {
   position: fixed;
   inset: 0;
   cursor: none;
   user-select: none;
+  -webkit-user-select: none;
+  -webkit-touch-callout: none; /* no "copy / look up" bubble on a long press (iPhone) */
+  -webkit-tap-highlight-color: transparent;
   overflow: hidden;
-  touch-action: pan-y pinch-zoom;
+  touch-action: none; /* the slides own every touch: swipes and taps, no page panning */
   background:
     radial-gradient(ellipse at 50% 40%, rgba(255, 255, 255, 0.55), transparent 70%),
     var(--paper);
 }
+
+.stage img, .stage image { -webkit-user-drag: none; }
 
 .canvas {
   width: 100%;
