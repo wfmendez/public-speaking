@@ -8,6 +8,7 @@ import { BoardBackdrop, slides as globalization } from './globalization'
 import { GardenBackdrop, slides as goals } from './goals'
 import { slides as leaders } from './leaders'
 import { MentorBackdrop, slides as mentor } from './mentor'
+import { CaminoBackdrop, slides as mentorCamino } from './mentor/camino'
 
 // Every talk made so far; the home page lists them in this order.
 export const decks: DeckDef[] = [
@@ -20,4 +21,5 @@ export const decks: DeckDef[] = [
   { path: '/goals', title: 'A Goal Is Like a Seed', minutes: 5, accent: '#5fc77a', slides: goals, theme: 'cine', Backdrop: GardenBackdrop },
   { path: '/christlike', title: 'What Christlike Leadership Means', minutes: 10, slides: christlike },
   { path: '/mentor', title: 'Choose the Right Mentor', minutes: 5, accent: '#C49E5B', slides: mentor, theme: 'mentor', Backdrop: MentorBackdrop },
+  { path: '/mentor-motion', title: 'Choose the Right Mentor (animated)', minutes: 5, accent: '#C49E5B', slides: mentorCamino, theme: 'camino', Backdrop: CaminoBackdrop },
 ]

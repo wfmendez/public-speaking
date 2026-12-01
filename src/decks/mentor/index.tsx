@@ -9,16 +9,16 @@ import type { SlideDef } from '../../deck'
 // Each chapter's photo lives in MentorBackdrop, so it stays put while the words change.
 
 type Kind = 'title' | 'line' | 'gold' | 'chapter'
-type Card = { text: string[]; kind?: Kind; num?: string; photo?: number }
+export type Card = { text: string[]; kind?: Kind; num?: string; photo?: number }
 
-const CARDS: Card[] = [
+export const CARDS: Card[] = [
   { kind: 'title', text: ['Choose the', 'right mentor'] },
   { text: ['Why do mentors matter'] },
   { text: ['at certain moments', 'in our lives?'] },
   { text: ['The right guidance', 'can change'] },
   { text: ['the direction', 'of our journey.'] },
-  { kind: 'gold', text: ['A moment.', 'A conversation.'] },
-  { kind: 'gold', text: ['A different future.'] },
+  { kind: 'gold', text: ['A moment.', 'A conversation.'] },
+  { kind: 'gold', text: ['A different future.'] },
 
   { kind: 'chapter', num: '01', photo: 1, text: ['The first', 'influence'] },
   { num: '01', photo: 1, text: ['The people', 'around us'] },
@@ -63,7 +63,7 @@ function Words({ card }: { card: Card }) {
 export const slides: SlideDef[] = CARDS.map((card) => ({ steps: 0, Slide: () => <Words card={card} /> }))
 
 /** Photo areas: tall photos fill the right side; the wide group photo is shown whole. */
-const PHOTOS: Record<number, { x: number; w: number; fit: string }> = {
+export const PHOTOS: Record<number, { x: number; w: number; fit: string }> = {
   1: { x: 740, w: 860, fit: 'xMidYMid slice' },
   2: { x: 740, w: 860, fit: 'xMidYMid slice' },
   3: { x: 600, w: 1000, fit: 'xMaxYMid meet' },
