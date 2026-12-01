@@ -1,0 +1,42 @@
+/* Editorial navy: the original's navy and gold, bold clean type.
+   Motion only when a slide arrives (words rise in, a chapter photo fades in), then everything holds still. */
+
+.stage.mentor { background: #121F30; }
+.mentor .canvas { position: relative; z-index: 1; }
+.mentor .slide { animation: none; }
+.mentor .progress { background: #C49E5B; opacity: 0.5; }
+.mentor .blackout { z-index: 3; }
+
+.mt-backdrop { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+.mt-photo { opacity: 0; transition: opacity 0.9s var(--ease); }
+.mt-photo.on { opacity: 1; }
+
+.mt-words {
+  position: absolute;
+  left: 120px;
+  bottom: 150px;
+  width: 1360px;
+  color: #fff;
+  font-family: 'Inter Tight', 'Segoe UI', sans-serif;
+  animation: mt-up 0.7s var(--ease) both;
+}
+.mt-words.beside { width: 660px; }
+.mt-words p { margin: 0; }
+
+.mt-big { font-size: 132px; font-weight: 800; line-height: 1.02; letter-spacing: -0.02em; text-wrap: balance; }
+.mt-words.beside .mt-big { font-size: 92px; }
+.mt-words.gold .mt-big { color: #C49E5B; }
+
+.mt-num { margin-bottom: 26px !important; font-size: 30px; font-weight: 600; letter-spacing: 0.18em; color: #C49E5B; }
+.mt-rule {
+  display: block; width: 120px; height: 8px; margin-bottom: 34px; background: #C49E5B;
+  transform-origin: left center; animation: mt-grow 0.6s var(--ease) 0.2s both;
+}
+
+@keyframes mt-up { from { opacity: 0; transform: translateY(18px); } to { opacity: 1; transform: none; } }
+@keyframes mt-grow { from { transform: scaleX(0); } to { transform: none; } }
+
+@media (prefers-reduced-motion: reduce) {
+  .mt-words, .mt-rule { animation: none; }
+  .mt-photo { transition: none; }
+}
