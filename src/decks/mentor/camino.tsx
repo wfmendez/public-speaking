@@ -4,6 +4,7 @@ import './camino.css'
 import { Fragment, type CSSProperties } from 'react'
 import type { SlideDef } from '../../deck'
 import { CARDS, type Card } from './index'
+import { SlideSymbol } from './symbols'
 
 // "Choose the Right Mentor", Camino style: the same 27 slides as /mentor, on cream paper.
 // On every slide a gold path draws itself and a dot walks it (the journey), and the words rise one by one.
@@ -38,6 +39,7 @@ function CaminoSlide({ card, index }: { card: Card; index: number }) {
   return (
     <>
       <path d={d} pathLength={1} className="cm-path" />
+      <SlideSymbol index={index} x={120} y={26} size={150} />
       <foreignObject x={0} y={0} width={1600} height={900}>
         <div className="cm-layer">
           <div className="cm-dot" style={{ offsetPath: `path('${d}')` } as CSSProperties} />

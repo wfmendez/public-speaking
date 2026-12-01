@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useRef, useState, type ComponentType, type TouchEvent } from 'react'
+import { useCallback, useEffect, useRef, useState, type ComponentType } from 'react'
 import { StepContext } from './components/Draw'
 import type { SlideDef } from './deck'
 
@@ -85,22 +85,44 @@ export default function Presenter({ slides, theme, Backdrop }: {
   const onClick = () => { if (Date.now() - focusedAt.current > 400) next() }
 
   // On phones: swipe left for the next step, right to go back (a tap still advances).
-  const touchStart = useRef<{ x: number; y: number } | null>(null)
-  const onTouchStart = (e: TouchEvent) => {
-    const t = e.touches[0]
-    touchStart.current = { x: t.clientX, y: t.clientY }
-  }
-  const onTouchEnd = (e: TouchEvent) => {
-    const start = touchStart.current
-    touchStart.current = null
-    if (!start) return
-    const t = e.changedTouches[0]
-    const dx = t.clientX - start.x
-    if (Math.abs(dx) < 50 || Math.abs(dx) < Math.abs(t.clientY - start.y)) return
-    e.preventDefault()
-    if (dx < 0) next()
-    else prev()
-  }
+  // Native, non-passive listeners: React's touch listeners are passive, so iPhone Safari could take
+  // part of a swipe for itself (page bounce, text selection, back/forward) and the slide would not change.
+  const stage = useRef<HTMLElement>(null)
+  useEffect(() => {
+    const el = stage.current
+    if (!el) return
+    let start: { x: number; y: number } | null = null
+    const onStart = (e: TouchEvent) => {
+      if (e.touches.length !== 1) { start = null; return }
+      const t = e.touches[0]
+      start = { x: t.clientX, y: t.clientY }
+    }
+    // Keep Safari from scrolling or bouncing the page while a finger moves on the slides.
+    const onMove = (e: TouchEvent) => { if (start && e.cancelable) e.preventDefault() }
+    const onEnd = (e: TouchEvent) => {
+      const s = start
+      start = null
+      if (!s) return
+      const t = e.changedTouches[0]
+      const dx = t.clientX - s.x
+      const dy = t.clientY - s.y
+      if (Math.abs(dx) < 40 || Math.abs(dx) < Math.abs(dy)) return
+      if (e.cancelable) e.preventDefault() // no click after a swipe
+      if (dx < 0) next()
+      else prev()
+    }
+    const onCancel = () => { start = null }
+    el.addEventListener('touchstart', onStart, { passive: true })
+    el.addEventListener('touchmove', onMove, { passive: false })
+    el.addEventListener('touchend', onEnd, { passive: false })
+    el.addEventListener('touchcancel', onCancel)
+    return () => {
+      el.removeEventListener('touchstart', onStart)
+      el.removeEventListener('touchmove', onMove)
+      el.removeEventListener('touchend', onEnd)
+      el.removeEventListener('touchcancel', onCancel)
+    }
+  }, [next, prev])
 
   const { Slide } = slides[pos.slide]
   const total = slides.reduce((n, s) => n + s.steps + 1, 0)
@@ -109,9 +131,8 @@ export default function Presenter({ slides, theme, Backdrop }: {
   return (
     <main
       className={theme ? `stage ${theme}` : 'stage'}
+      ref={stage}
       onClick={onClick}
-      onTouchStart={onTouchStart}
-      onTouchEnd={onTouchEnd}
       onContextMenu={(e) => { e.preventDefault(); prev() }}
     >
       {Backdrop && <Backdrop slide={pos.slide} step={pos.step} />}
